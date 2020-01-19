@@ -267,3 +267,9 @@ Ezt követően ugyan akkora távolságból mesterséges fényviszonyok között 
 Ebben az esetben mesterséges fényviszonok között 8 olyan kép került viszgálatra ahol a pénzérmék egymás fedésében is helyezkedtek el. A  teszt eredményeként megállapításra került, hogy az algoritmus a képek 42 %-án találta el az érmék számát, míg az érmék beazonosítása 16 %-ban történt helyesen.
 
 A tesztek eredményeként megállapítható, hogy az algoritmus működését befolyásolják a fényviszonyok, tekintettel arra, hogy az érmék kategirizálása során azok színösszetételére is figyelemmel kerül sor.
+
+## Felhasználói leírás:
+
+Az érmefelismerő alkalmazás a runnable.py script futattásával használható, amely első paraméterként a script gyökérkönyvtárában található feldolgozni kívánt kép fájl nevét kéri. *- pl.: python runnable.py 1.jpg -*
+
+A futtatáshoz szükséges a Opencv könyvtár előzetes telepítése. 
