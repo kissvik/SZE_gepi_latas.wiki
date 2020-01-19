@@ -36,20 +36,20 @@ Majd Gauss szűrő alkalmazása következik a zajok eltávolítása céljából,
 blur_img = cv2.GaussianBlur(img_gray,(35,35), 0)
 ```
 
-A szürkeárnyalatos és Gauss szűrővel szűrt képen, éldetektálás segítségével megkeresée kerülnek a kör alakzatok. Ez az OpenCV HoughCircles fügvényével kerül végrehajtásra:
+A szürkeárnyalatos és Gauss szűrővel szűrt képen, éldetektálás segítségével megkeresére kerülnek a kör alakzatok. Ez az OpenCV HoughCircles függvényével kerül végrehajtásra:
 
-A megtalált kör alakzatok jellemzői - középpontjának koordinátái és sugara - egy tömben kerülnek eltárolásra. 
+A megtalált kör alakzatok jellemzői - középpontjának koordinátái és sugara - egy tömbben kerülnek eltárolásra. 
 
 ```python
 circles = cv2.HoughCircles(blur_img,cv2.HOUGH_GRADIENT,1,120,param1=40,param2=35, minRadius=50, maxRadius=160)
 ```
-A következő lépésben a megtalált kör alakzatok körülvágásra kerülnek az eredetiképből és külön külön kerülnek tovább vizsgálásra. 
+A következő lépésben a megtalált kör alakzatok körül vágásra kerülnek az eredetiképből és külön kerülnek tovább vizsgálásra. 
 
 Ezen belül először HSV színskálára kerülnek konvertálásra, annak érdekében, hogy az intenzitásuk (Value) ellenőrzésre kerüljön. 
 
-Amenyiben a képek intenzitása meghaladja a küszöbéréket, akkor az csökkentésre kerül. Ezzel a túl fényes érmék, szín alapján történő beazonosítását kívánjunk elősegíteni. 
+Amennyiben a képek intenzitása meghaladja a küszöbéréket, akkor az csökkentésre kerül. Ezzel a túl fényes érmék, szín alapján történő beazonosítását kívánjunk elősegíteni. 
 
-Ezt követően az egyes érméket ábrázolókép részletek átlagos RGB színősszetétele kerül kiszámításra, majd egy tömben eltárolásra:
+Ezt követően az egyes érméket ábrázolókép részletek átlagos RGB színösszetétele kerül kiszámításra, majd egy tömbben eltárolásra:
 
 ```python
 circles_color = []
@@ -133,7 +133,7 @@ for i in found_coins:
 
 ## Tesztelés:
 
-A tesztelés kivitelezésére egy tesztelő algoritmus került elkészítésre amely a fenti feladatot elvégzi egy mappában található valamennyi képre és az eredményeket összehasnlítja a helyes eredményeket tartalmazó text fájlal:
+A tesztelés kivitelezésére egy tesztelő algoritmus került elkészítésre amely a fenti feladatot elvégzi egy mappában található valamennyi képre és az eredményeket összehasnolítja a helyes eredményeket tartalmazó text fájlal:
 
 ```python
 class Picture_of_coin:
@@ -256,20 +256,20 @@ for i in range(0, (len(result_array) - 1)):
 
 ### Első teszt:
 
-A tesztelést először temészetes fényviszonyok között készített 27 darab képen végeztem el. A  teszt eredményeként megállapításra került, hogy az algoritmus a képek 100 %-án találta el az érmék számát, míg az érmék beazonosítása 80 %-ban történt helyesen.
+A tesztelést először természetes fényviszonyok között készített 27 darab képen végeztem el. A  teszt eredményeként megállapításra került, hogy az algoritmus a képek 100 %-án találta el az érmék számát, míg az érmék beazonosítása 80 %-ban történt helyesen.
 
 ### Második teszt:
 
-Ezt követően ugyan akkora távolságból mesterséges fényviszonyok között készített 24 képen került tezstelésre az algoritmus. A  teszt eredményeként megállapításra került, hogy az algoritmus a képek 95 %-án találta el az érmék számát, míg az érmék beazonosítása 50 %-ban történt helyesen.
+Ezt követően ugyan akkora távolságból mesterséges fényviszonyok között készített 24 képen került tesztelésre az algoritmus. A  teszt eredményeként megállapításra került, hogy az algoritmus a képek 95 %-án találta el az érmék számát, míg az érmék beazonosítása 50 %-ban történt helyesen.
 
 ### Harmadik teszt: 
 
-Ebben az esetben mesterséges fényviszonok között 8 olyan kép került viszgálatra ahol a pénzérmék egymás fedésében is helyezkedtek el. A  teszt eredményeként megállapításra került, hogy az algoritmus a képek 42 %-án találta el az érmék számát, míg az érmék beazonosítása 16 %-ban történt helyesen.
+Ebben az esetben mesterséges fény viszonyok között 8 olyan kép került vizsgálatra ahol a pénzérmék egymás fedésében is helyezkedtek el. A  teszt eredményeként megállapításra került, hogy az algoritmus a képek 42 %-án találta el az érmék számát, míg az érmék beazonosítása 16 %-ban történt helyesen.
 
-A tesztek eredményeként megállapítható, hogy az algoritmus működését befolyásolják a fényviszonyok, tekintettel arra, hogy az érmék kategirizálása során azok színösszetételére is figyelemmel kerül sor.
+A tesztek eredményeként megállapítható, hogy az algoritmus működését befolyásolják a fényviszonyok, tekintettel arra, hogy az érmék kategorizálása során azok színösszetételére is figyelemmel kerül sor.
 
 ## Felhasználói leírás:
 
-Az érmefelismerő alkalmazás a runnable.py script futattásával használható, amely első paraméterként a script gyökérkönyvtárában található feldolgozni kívánt kép fájl nevét kéri. *- pl.: python runnable.py 1.jpg -*
+Az érmefelismerő alkalmazás a runnable.py script futtatásával használható, amely első paraméterként a script gyökérkönyvtárában található feldolgozni kívánt kép fájl nevét kéri. *- pl.: python runnable.py 1.jpg -*
 
 A futtatáshoz szükséges a Opencv könyvtár előzetes telepítése. 
